@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-color: #FAFAFA;
+  --ink-color: #111111;
+  --ink-muted: #555555;
+  --ink-light: #888888;
+  
+  /* Skoda Official Colors */
+  --primary-color: #0F5B34; /* Deep Skoda Emerald Green */
+  --accent-color: #10C171;  /* Vibrant Skoda Electric Green */
+  --border-color: #E2E2E2;
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Skoda-aligned subtle pastel background shades for bento cards */
+  --pastel-mint: #EAF6EC;    /* Active/Healthy state */
+  --pastel-yellow: #FFF9E6;  /* Warning state */
+  --pastel-rose: #FDF0F0;    /* Alert state */
+  --pastel-blue: #EEF4FC;    /* Info state */
+  --pastel-grey: #F4F5F4;    /* Default/Neutral state */
+  --pastel-purple: #F5EEF9;  /* Secondary Action state */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0B2517; /* Dark Skoda Emerald outer backdrop */
+  color: var(--ink-color);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#root {
+  background-color: var(--bg-color);
+  width: 100%;
+  max-width: 480px; /* Standard phone container mockup */
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-left: 1.5px solid #000000;
+  border-right: 1.5px solid #000000;
+  padding-bottom: 96px; /* Space for bottom navigation */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+/* Input Fields */
+input, select, textarea {
+  font-family: var(--font-sans);
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink-color);
+  padding: 14px 18px;
+  color: var(--ink-color);
+  outline: none;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary-color);
+  background-color: #FFFFFF;
+}
+
+/* Typography styles */
+h1 {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-color);
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-color);
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-color);
+}
+
+p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Custom CSS helper utilities */
+.stroke-icon {
+  stroke-width: 1.5px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.pill-tag {
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--ink-color);
+  background: transparent;
+  color: var(--ink-color);
+}
+
+.pill-search {
+  border-radius: 9999px;
+  border: 1.5px solid var(--ink-color);
+  padding: 12px 24px;
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+/* Buttons styled in Skoda primary/secondary formats */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  border: 1.5px solid var(--primary-color);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px 24px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 1.5px solid var(--primary-color);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px 24px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.btn-secondary:active {
+  background-color: rgba(15, 91, 52, 0.05);
+}
+
+/* Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.bento-tile {
+  border-radius: 24px;
+  border: 1.5px solid var(--ink-color);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.bento-tile:active {
+  transform: scale(0.97);
+}
+
+.card-20 {
+  border-radius: 20px;
+  border: 1.5px solid var(--ink-color);
+  padding: 20px;
+  background-color: #FFFFFF;
+}
+
+/* Navigation Drawer */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 84px;
+  background-color: var(--bg-color);
+  border-top: 1.5px solid var(--ink-color);
+  border-left: 1.5px solid var(--border-color);
+  border-right: 1.5px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--ink-color);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex: 1;
+  height: 100%;
+  transition: all 0.2s ease;
+}
+
+.nav-item span {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-item.active {
+  color: var(--primary-color);
+  opacity: 1;
+}
+
+.nav-item:not(.active) {
+  opacity: 0.45;
+}
+
+/* Highlighted Floating Scanner Button */
+.nav-item-scan {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--ink-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -32px; /* Float elevation */
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  z-index: 110;
+}
+
+.nav-item-scan:active {
+  transform: scale(0.93) translateY(-32px);
+}
+
+.nav-item-scan.active {
+  background-color: var(--accent-color);
+  color: var(--primary-color) !important;
+}
+
