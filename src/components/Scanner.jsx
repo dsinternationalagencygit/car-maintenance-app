@@ -312,8 +312,8 @@ const Scanner = ({ car, onAddServiceLog, onBack }) => {
       mileage: parsedData.mileage,
       merchant: parsedData.merchant,
       totalCost: parsedData.total,
-      notes: 'Imported via Bill Scanner. Verified items: ' + parsedData.items.map(i => i.name).join(', '),
-      items: parsedData.items
+      notes: 'Imported via Bill Scanner. Verified items: ' + (Array.isArray(parsedData.items) ? parsedData.items.map(i => i.name).join(', ') : ''),
+      items: parsedData.items || []
     };
 
     onAddServiceLog(newLog);
@@ -717,14 +717,14 @@ const Scanner = ({ car, onAddServiceLog, onBack }) => {
               <div>
                 <p style={{ fontSize: '11px', fontWeight: 800, color: 'var(--ink-light)', textTransform: 'uppercase', marginBottom: '8px' }}>Extracted Line Items</p>
                 <div style={{ border: '1.5px solid var(--ink-color)', borderRadius: '16px', overflow: 'hidden' }}>
-                  {parsedData.items.map((item, index) => (
+                  {(parsedData.items || []).map((item, index) => (
                     <div 
                       key={index}
                       style={{ 
                         display: 'flex', 
                         justifyContent: 'space-between', 
                         padding: '12px 14px', 
-                        borderBottom: index === parsedData.items.length - 1 ? 'none' : '1.5px solid var(--border-color)',
+                        borderBottom: index === (parsedData.items || []).length - 1 ? 'none' : '1.5px solid var(--border-color)',
                         backgroundColor: '#FAFAFA'
                       }}
                     >

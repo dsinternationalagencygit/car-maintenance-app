@@ -60,7 +60,10 @@ function App() {
     const saved = localStorage.getItem('skoda_garage_cars');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
       } catch (e) {
         console.error("Failed to parse garage cache", e);
       }
@@ -86,15 +89,17 @@ function App() {
 
   // Sync state to localStorage
   useEffect(() => {
-    localStorage.setItem('skoda_garage_cars', JSON.stringify(cars));
+    if (Array.isArray(cars) && cars.length > 0) {
+      localStorage.setItem('skoda_garage_cars', JSON.stringify(cars));
+    }
   }, [cars]);
 
   useEffect(() => {
     localStorage.setItem('skoda_active_car_index', activeCarIndex.toString());
   }, [activeCarIndex]);
 
-  const activeCarIdxNormalized = activeCarIndex < cars.length ? activeCarIndex : 0;
-  const activeCar = cars[activeCarIdxNormalized] || defaultCars[0];
+  const activeCarIdxNormalized = (Array.isArray(cars) && activeCarIndex < cars.length) ? activeCarIndex : 0;
+  const activeCar = (Array.isArray(cars) && cars[activeCarIdxNormalized]) || defaultCars[0];
 
   // Function to run interval audit
   const auditVehicleIntervals = (carToCheck) => {
@@ -109,14 +114,16 @@ function App() {
     crossedIntervals.forEach(g => {
       // Check if this service is in history
       const keyLower = g.key.toLowerCase();
-      const inHistory = carToCheck.serviceHistory.some(log => 
-        log.notes.toLowerCase().includes(keyLower) || 
-        log.items?.some(item => item.name.toLowerCase().includes(keyLower))
+      const history = carToCheck.serviceHistory || [];
+      const inHistory = history.some(log => 
+        (log.notes || '').toLowerCase().includes(keyLower) || 
+        log.items?.some(item => (item.name || '').toLowerCase().includes(keyLower))
       );
       
       // Check if it is already in reminders to avoid double popups
-      const inAlerts = carToCheck.partsAlerts.some(alert => 
-        alert.name.toLowerCase().includes(g.part.toLowerCase())
+      const alerts = carToCheck.partsAlerts || [];
+      const inAlerts = alerts.some(alert => 
+        (alert.name || '').toLowerCase().includes(g.part.toLowerCase())
       );
 
       if (!inHistory && !inAlerts) {
@@ -199,7 +206,7 @@ function App() {
       const currentCar = updated[activeCarIdxNormalized];
       if (!currentCar) return prevCars;
 
-      const newAlerts = [...currentCar.partsAlerts];
+      const newAlerts = [...(currentCar.partsAlerts || [])];
       pendingIntervals.forEach(g => {
         if (!newAlerts.some(a => a.name === g.part)) {
           newAlerts.push({
@@ -248,19 +255,20 @@ function App() {
       const currentCar = updated[activeCarIdxNormalized];
       if (!currentCar) return prevCars;
       
-      const updatedHistory = [newLog, ...currentCar.serviceHistory];
+      const updatedHistory = [newLog, ...(currentCar.serviceHistory || [])];
       const updatedMileage = Math.max(currentCar.mileage, newLog.mileage);
       
-      const isOilChange = newLog.notes.toLowerCase().includes('oil') || 
-                           newLog.items.some(item => item.name.toLowerCase().includes('oil'));
+      const isOilChange = (newLog.notes || '').toLowerCase().includes('oil') || 
+                           (newLog.items || []).some(item => (item.name || '').toLowerCase().includes('oil'));
       const updatedLastOilChange = isOilChange ? newLog.mileage : currentCar.lastOilChange;
 
       // Filter/recalculate partsAlerts based on the new service log
-      const updatedPartsAlerts = currentCar.partsAlerts.filter(alert => {
-        const alertLower = alert.name.toLowerCase();
-        const replaced = newLog.notes.toLowerCase().includes(alertLower) || 
-                         newLog.items.some(item => {
-                           const itemLower = item.name.toLowerCase();
+      const currentAlerts = currentCar.partsAlerts || [];
+      const updatedPartsAlerts = currentAlerts.filter(alert => {
+        const alertLower = (alert.name || '').toLowerCase();
+        const replaced = (newLog.notes || '').toLowerCase().includes(alertLower) || 
+                         (newLog.items || []).some(item => {
+                           const itemLower = (item.name || '').toLowerCase();
                            const words = ['oil', 'brake', 'fluid', 'filter', 'spark', 'plug', 'cabin', 'voltage', 'diagnostics'];
                            const matchingWord = words.find(w => alertLower.includes(w) && itemLower.includes(w));
                            return !!matchingWord || itemLower.includes(alertLower) || alertLower.includes(itemLower);
@@ -322,7 +330,7 @@ function App() {
             <ServiceLogs 
               key="logs"
               car={activeCar} 
-              serviceHistory={activeCar.serviceHistory}
+              serviceHistory={activeCar.serviceHistory || []}
               onAddServiceLog={handleAddServiceLog} 
               onResolveAlert={handleResolveAlert}
               onBack={() => setActiveScreen('dashboard')}
